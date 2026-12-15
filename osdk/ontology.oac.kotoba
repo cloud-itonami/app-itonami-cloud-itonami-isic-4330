@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4330
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.buildingcompletionfinishing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4330")
+  (:iri-base "https://itonami.cloud/ns/building-completion-finishing#")
+
+  (class :building-completion-finishing/FinishingProject
+    (:extends [:kotoba/Resource])
+    (:implements [:building-completion-finishing/DomainGovernedArtifact])
+    (:primary-key :building-completion-finishing/entityId)
+    (:required [:building-completion-finishing/entityId :building-completion-finishing/projectName :building-completion-finishing/isicCode :building-completion-finishing/siteAddress :building-completion-finishing/operatorId :building-completion-finishing/status])
+    (:invariant "The Finishing Advisor (LLM) may only generate proposals; it must never issue trade-equipment-control commands or finalize structural-complet")
+    (:meaning "proposal-only"))
+
+  (class :building-completion-finishing/FinishingProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:building-completion-finishing/DomainGovernedArtifact])
+    (:primary-key :building-completion-finishing/entityId)
+    (:required [:building-completion-finishing/entityId :building-completion-finishing/projectId :building-completion-finishing/proposalText :building-completion-finishing/advisorModel :building-completion-finishing/governorVerdict :building-completion-finishing/hazmatRequired])
+    (:invariant "The Finishing Governor HARD-blocks any proposal that violates closed-op allowlist, site-verification, fall-protection, hazmat-survey, or unr")
+    (:meaning "hard-gate-enforcer"))
+
+  (class :building-completion-finishing/HazmatSurvey
+    (:extends [:kotoba/Resource])
+    (:implements [:building-completion-finishing/DomainGovernedArtifact])
+    (:primary-key :building-completion-finishing/entityId)
+    (:required [:building-completion-finishing/entityId :building-completion-finishing/projectId :building-completion-finishing/surveyDate :building-completion-finishing/vocLevel :building-completion-finishing/asbestosDetected :building-completion-finishing/leadDetected :building-completion-finishing/clearanceStatus])
+    (:invariant "This actor is coordination-only: every proposal effect is :propose; it holds no trade-equipment-control authority and no structural-completi")
+    (:meaning "scope-constraint"))
+
+  (class :building-completion-finishing/FinishingPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:building-completion-finishing/DomainGovernedArtifact])
+    (:primary-key :building-completion-finishing/entityId)
+    (:required [:building-completion-finishing/entityId :building-completion-finishing/projectId :building-completion-finishing/phaseName :building-completion-finishing/sequenceOrder :building-completion-finishing/phaseStatus :building-completion-finishing/estimatedDurationHours :building-completion-finishing/startedAt])
+    (:invariant "No finishing phase may transition to in-progress unless a HazmatSurvey with clearanceStatus of 'cleared' or 'conditional' exists for the ass")
+    (:meaning "pre-work-safety-check"))
+
+  (class :building-completion-finishing/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:building-completion-finishing/DomainGovernedArtifact])
+    (:primary-key :building-completion-finishing/entityId)
+    (:required [:building-completion-finishing/entityId :building-completion-finishing/gateType :building-completion-finishing/isBlocking :building-completion-finishing/lastEvaluatedAt :building-completion-finishing/evaluationResult :building-completion-finishing/overrideAttempted])
+    (:invariant "Audit ledger entries are append-only and immutable; no existing entry may be modified or deleted after recording.")
+    (:meaning "record-integrity"))
+
+  (class :building-completion-finishing/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:building-completion-finishing/DomainGovernedArtifact])
+    (:primary-key :building-completion-finishing/entityId)
+    (:required [:building-completion-finishing/entityId :building-completion-finishing/projectId :building-completion-finishing/eventType :building-completion-finishing/eventPayload :building-completion-finishing/actorId :building-completion-finishing/occurredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable, append-only record in the audit ledger capturing every proposal, governor decision, notification, and phase transition."))
+
+  (relation :building-completion-finishing/projectHasProposal
+    (:from :building-completion-finishing/FinishingProject)
+    (:to :building-completion-finishing/FinishingProposal)
+    (:foreign-key :building-completion-finishing/entityId))
+
+  (relation :building-completion-finishing/projectHasPhase
+    (:from :building-completion-finishing/FinishingProject)
+    (:to :building-completion-finishing/FinishingPhase)
+    (:foreign-key :building-completion-finishing/entityId))
+
+  (relation :building-completion-finishing/projectHasHazmatSurvey
+    (:from :building-completion-finishing/FinishingProject)
+    (:to :building-completion-finishing/HazmatSurvey)
+    (:foreign-key :building-completion-finishing/entityId))
+
+  (relation :building-completion-finishing/proposalEvaluatedByGate
+    (:from :building-completion-finishing/FinishingProposal)
+    (:to :building-completion-finishing/GovernorGate)
+    (:foreign-key :building-completion-finishing/entityId))
+
+  (relation :building-completion-finishing/projectHasLedgerEntry
+    (:from :building-completion-finishing/FinishingProject)
+    (:to :building-completion-finishing/AuditLedgerEntry)
+    (:foreign-key :building-completion-finishing/entityId))
+
+  (action :building-completion-finishing/submit-finishing-proposal
+    (:target :building-completion-finishing/FinishingProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new proposal-only artifact from the Finishing Advisor for a finishing project. The proposal is routed to the Governor for gate evaluation and never carries execution auth"))
+
+  (action :building-completion-finishing/evaluate-governor-gate
+    (:target :building-completion-finishing/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the Finishing Governor's closed-op allowlist, site-verification, fall-protection, hazmat-survey, and unresolved-concern checks against a proposal. Blocking gates are un-overri"))
+
+  (action :building-completion-finishing/record-hazmat-survey
+    (:target :building-completion-finishing/HazmatSurvey)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a pre-work hazardous materials survey (VOC, asbestos, lead) for a finishing project and updates the clearance status."))
+
+  (action :building-completion-finishing/transition-finishing-phase
+    (:target :building-completion-finishing/FinishingPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances a finishing phase through its lifecycle (pending → in-progress → completed or blocked) and records the transition in the audit ledger."))
+
+  (action :building-completion-finishing/append-audit-ledger-entry
+    (:target :building-completion-finishing/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the project's audit ledger, capturing proposals, governor decisions, notifications, and phase transitions."))
+
+)
