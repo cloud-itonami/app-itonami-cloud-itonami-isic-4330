@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-433-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4330",
+  "ontologySha256": "912cf3b0b93756775b6b6e2774097946a02bdfe1f75207b98a5f9b1c5d5d073f",
+  "ontologyMetadataSha256": "f9cfd7d3f94a99770ff639feea30c98cb54dc182ceeb8a6615fbf47934f6f69a",
+  "sdkTreeSha256": "f3b6165cc5b467c92888cf11503b4c5d2f98c5b8395a9c77b55fa46b040238c6",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3c6fc608f61fcf96e0c51a432400a87b9435c128376085889814ae52e2f54047"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8d11a2bf1e365f4ecc4d67ed6e667bb05c584cfcbfb3c02906340d349cc5be3a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5e3f0006872bc3e6a76eb96588bf1309f22fcb3948bce424f6cf94857d0ce474"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "9152ee9871544624adfa72db312e340087582757619d64dd004ed948049e66a2"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateGovernorGate.ts",
+      "sha256": "523f0e31718683c573377589f96489bcd0aa037cab2058708fd6728ee6976bd6"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHazmatSurvey.ts",
+      "sha256": "354ead9d722c99b2df369dfd48d1cd15b5d570fd50e8f60d234642befdd768e6"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFinishingProposal.ts",
+      "sha256": "6fdffc76063f197c0f38e7fe933d9a08ffffdbdc4804c7abeccd47796fc23b8a"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionFinishingPhase.ts",
+      "sha256": "75d3356d6e45b4eb0abc430e070d0979d3111b92265e8391e1b2055ba7e83b87"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ecea4fc38b7ff2499f98d5495820b8e49012057f2544e3ef3fda4c1ccf578ef3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "02ae041a447089aa0a11a01e3ae1bb96ebade79a7608a0e2f8d4e2259f193de1"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "1abe472ffd5228a27f9ae6cb7bd4f6f4ef5562d22ff614e7921c85e2199c2563"
+    },
+    {
+      "path": "sdk/ontology/objects/FinishingPhase.ts",
+      "sha256": "26a570fd5fe6415eb37a7b9127f61b4391774471a6c8f53140913a9464fb28a2"
+    },
+    {
+      "path": "sdk/ontology/objects/FinishingProject.ts",
+      "sha256": "8db5e22024e1f03413f96fc9f3cdb59f6a30acc7927dba0a07ce39e0197c5050"
+    },
+    {
+      "path": "sdk/ontology/objects/FinishingProposal.ts",
+      "sha256": "5831f9c9382fa0ee10ad7ba4939ac05c81f0aa15800b3c2f8b7efc872b7cdccd"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGate.ts",
+      "sha256": "0c6b1f2b13ac4d8be7d723f36c46dec393decdab9f6b969cf0a69f6bc62ad28f"
+    },
+    {
+      "path": "sdk/ontology/objects/HazmatSurvey.ts",
+      "sha256": "6391d743146e42e1bd198a09c5c869e05405b61c99d28e3c11801a0c29807f98"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
