@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FinishingProject } from './FinishingProject.js';
+import type { Isic4330SchemeEntry } from './Isic4330SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HazmatSurvey {
+export namespace Isic4330Receipt {
   export type PropertyKeys =
-    | 'asbestosDetected'
-    | 'clearanceStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'leadDetected'
-    | 'projectId'
-    | 'surveyDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vocLevel';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly project: $SingleLinkAccessor<FinishingProject>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4330SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AsbestosDetected'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly asbestosDetected: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClearanceStatus'
-     */
-    readonly clearanceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace HazmatSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,21 +70,39 @@ export namespace HazmatSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'LeadDetected'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leadDetected: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectId'
+     *   display name: 'ReceiptId'
      */
-    readonly projectId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SurveyDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly surveyDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace HazmatSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'VocLevel'
+     *   display name: 'VerifiedAt'
      */
-    readonly vocLevel: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HazmatSurvey, HazmatSurvey.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4330Receipt, Isic4330Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HazmatSurvey.Props = keyof HazmatSurvey.Props,
-  > = $Osdk.Instance<HazmatSurvey, OPTIONS, K>;
+    K extends keyof Isic4330Receipt.Props = keyof Isic4330Receipt.Props,
+  > = $Osdk.Instance<Isic4330Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HazmatSurvey.Props = keyof HazmatSurvey.Props,
+    K extends keyof Isic4330Receipt.Props = keyof Isic4330Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HazmatSurvey extends $ObjectTypeDefinition {
+export interface Isic4330Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HazmatSurvey';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4330Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HazmatSurvey.ObjectSet;
-    props: HazmatSurvey.Props;
-    linksType: HazmatSurvey.Links;
-    strictProps: HazmatSurvey.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HazmatSurvey';
-    description: 'A pre-work survey record documenting VOC paint fumes, asbestos, lead-based paint, or other material hazards found at the site.';
-    displayName: 'Hazardous Materials Survey';
+    objectSet: Isic4330Receipt.ObjectSet;
+    props: Isic4330Receipt.Props;
+    linksType: Isic4330Receipt.Links;
+    strictProps: Isic4330Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4330Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4330.';
+    displayName: 'ISIC-4330 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface HazmatSurvey extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      project: $ObjectMetadata.Link<FinishingProject, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4330SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AsbestosDetected'
+       *   display name: 'CanonicalTargetId'
        */
-      asbestosDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClearanceStatus'
-       */
-      clearanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface HazmatSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,21 +205,39 @@ export interface HazmatSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LeadDetected'
+       *   display name: 'OntologyVerificationState'
        */
-      leadDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectId'
+       *   display name: 'ReceiptId'
        */
-      projectId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      surveyDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface HazmatSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VocLevel'
+       *   display name: 'VerifiedAt'
        */
-      vocLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HazmatSurvey';
+    rid: 'ri.Isic4330Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HazmatSurvey = {
+export const Isic4330Receipt = {
   type: 'object',
-  apiName: 'HazmatSurvey',
+  apiName: 'Isic4330Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HazmatSurvey',
+    rid: 'ri.Isic4330Receipt',
   },
-} satisfies HazmatSurvey & { internalDoNotUseMetadata: { rid: string } } as HazmatSurvey;
+} satisfies Isic4330Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4330Receipt;

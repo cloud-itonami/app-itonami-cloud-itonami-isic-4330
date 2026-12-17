@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FinishingProject } from './FinishingProject.js';
-import type { GovernorGate } from './GovernorGate.js';
+import type { Isic4330ConceptNode } from './Isic4330ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FinishingProposal {
+export namespace Isic4330CrosswalkEdge {
   export type PropertyKeys =
-    | 'advisorModel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorVerdict'
-    | 'hazmatRequired'
-    | 'projectId'
-    | 'proposalText'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatingGates: GovernorGate.ObjectSet;
-    readonly project: $SingleLinkAccessor<FinishingProject>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4330ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorModel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorModel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace FinishingProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace FinishingProposal {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorVerdict'
+     *   display name: 'MappingRelation'
      */
-    readonly governorVerdict: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HazmatRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hazmatRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly projectId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalText'
+     *   display name: 'TargetConceptCode'
      */
-    readonly proposalText: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace FinishingProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FinishingProposal, FinishingProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4330CrosswalkEdge, Isic4330CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishingProposal.Props = keyof FinishingProposal.Props,
-  > = $Osdk.Instance<FinishingProposal, OPTIONS, K>;
+    K extends keyof Isic4330CrosswalkEdge.Props = keyof Isic4330CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4330CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishingProposal.Props = keyof FinishingProposal.Props,
+    K extends keyof Isic4330CrosswalkEdge.Props = keyof Isic4330CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FinishingProposal extends $ObjectTypeDefinition {
+export interface Isic4330CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FinishingProposal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4330CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FinishingProposal.ObjectSet;
-    props: FinishingProposal.Props;
-    linksType: FinishingProposal.Links;
-    strictProps: FinishingProposal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FinishingProposal';
-    description: 'A proposal-only artifact generated by the Finishing Advisor (LLM) describing potential trade-crew or finishing work; never carries execution authority.';
-    displayName: 'Finishing Proposal';
+    objectSet: Isic4330CrosswalkEdge.ObjectSet;
+    props: Isic4330CrosswalkEdge.Props;
+    linksType: Isic4330CrosswalkEdge.Links;
+    strictProps: Isic4330CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4330CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4330 concepts to external registries.';
+    displayName: 'ISIC-4330 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface FinishingProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatingGates: $ObjectMetadata.Link<GovernorGate, true>;
-      project: $ObjectMetadata.Link<FinishingProject, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4330ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorModel'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorModel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface FinishingProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface FinishingProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorVerdict'
+       *   display name: 'MappingRelation'
        */
-      governorVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HazmatRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      hazmatRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectId'
+       *   display name: 'RepositoryAnchorId'
        */
-      projectId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalText'
+       *   display name: 'TargetConceptCode'
        */
-      proposalText: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface FinishingProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FinishingProposal';
+    rid: 'ri.Isic4330CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FinishingProposal = {
+export const Isic4330CrosswalkEdge = {
   type: 'object',
-  apiName: 'FinishingProposal',
+  apiName: 'Isic4330CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FinishingProposal',
+    rid: 'ri.Isic4330CrosswalkEdge',
   },
-} satisfies FinishingProposal & { internalDoNotUseMetadata: { rid: string } } as FinishingProposal;
+} satisfies Isic4330CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4330CrosswalkEdge;
